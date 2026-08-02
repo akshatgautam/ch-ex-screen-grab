@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Full Page Capture",
+  "version": "1.0",
+  "description": "Captures a full page screenshot by scrolling, sends it to the webpage, and saves it.",
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "action": {
+    "default_title": "Capture Full Page"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ]
+}
